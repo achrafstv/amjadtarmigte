@@ -1,0 +1,235 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scroll Transitions – GSAP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- GSAP --
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+<!-- Lenis (smooth scroll) --
+<script src="https://unpkg.com/@studio-freight/lenis"></script>
+
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    .div1, .div2 {
+    height: 100vh;
+    }
+
+    .div1 {
+    background-color: #3498db;
+    }
+    .div2 {
+    background-color: #e74c3c;
+    }
+
+    .squar {
+    width: 100px;
+    height: 100px;
+    background-color: yellow;
+    }
+
+    .squar2 {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(38, 0, 255);
+    margin-top: 300px;
+    }
+
+    .red {
+    background-color: red ;
+    }
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="div1"></div>
+<div class="div2">
+    <div class="squar"></div>
+</div>
+
+<script>
+   /* gsap.registerPlugin(ScrollTrigger);
+
+    gsap.to(".squar", {
+         x: 500,
+        duration: 3,
+        scrollTrigger: {
+            trigger: ".squar",
+            start: "top 80%",
+            end: "center 20%",
+            toggleActions: "play none none reverse",
+            scrub: true,
+            markers: true,
+        }
+    })*/
+
+
+gsap.registerPlugin(ScrollTrigger);
+
+    gsap.to(".squar", {
+        x: 500,
+        duration: 3,
+        scrollTrigger: {
+            trigger: ".squar",
+            start: "top 80%",
+            end: "center 20%",
+            toggleActions: "play none none reverse",
+            scrub: true,
+            markers: true,
+        }
+    })
+</script>
+</body>
+</html>
+--->
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Amjad Tarmigte - الفريق</title>
+<style>
+body { font-family: Arial; background: #0f172a; color:white; padding:20px; }
+.container { max-width:900px; margin:auto; }
+h1,h2 { text-align:center; }
+.card { background:#020617; padding:20px; border-radius:12px; margin-bottom:20px; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+th, td { padding:10px; border-bottom:1px solid #1e293b; text-align:center; }
+th { background:#020617; }
+
+.next-match-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.next-match-container img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+.next-match-container p {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.prev-match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111827;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.prev-match .team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.prev-match .team img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.prev-match .score {
+  font-weight: bold;
+  font-size: 18px;
+}
+.prev-match .date {
+  font-size: 12px;
+  color: #ccc;
+}
+
+.next-match-container p, .prev-match .team p {
+  margin-top: 20px;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+}
+
+
+
+
+</style>
+</head>
+<body>
+<div class="container">
+<h1>⚽ CLUB SPORTIFE AMJAD TARMIGHTE</h1>
+
+<div class="card">
+<h2> Next Match</h2>
+<div id="nextMatch">جارٍ تحميل...</div>
+</div>
+
+
+<div class="card">
+<h2>Last Matche </h2>
+<div id="prevMatches">جارٍ تحميل...</div>
+</div>
+
+
+
+<script>
+fetch("matches.json")
+.then(res => res.json())
+.then(data => {
+
+
+// next match
+const nm = data.nextMatch;
+document.getElementById("nextMatch").innerHTML =
+`<div class="next-match-container">
+    <div style="text-align:center;">
+        <img src="${nm.homeLogo}" alt="${nm.home}">
+        <p>${nm.home}</p>
+    </div>
+    <div style="font-size:24px; font-weight:bold; align-self:center;">vs</div>
+    <div>
+        <img src="${nm.awayLogo}" alt="${nm.away}">
+        <p>${nm.away}</p>
+    </div>
+</div>
+<p style="text-align:center; margin-top:10px;">${new Date(nm.date).toLocaleString('en-US')}</p>`;
+
+
+// last matches
+const prevMatchesEl = document.getElementById("prevMatches");
+let html = "";
+data.lastMatches.forEach(m => {
+html += `
+    <div class="prev-match">
+    <div style="text-align:center; padding:20px;" class="team">
+        <img src="${m.homeLogo}" alt="${m.home}">
+        <p>${m.home}</p>
+    </div>
+    <div class="score">${m.score}</div>
+    <div class="team">
+        <img src="${m.awayLogo}" alt="${m.away}">
+        <p>${m.away}</p>
+    </div>
+    <div style="font-size:12px; color:#ccc;" class="date">${new Date(m.date).toLocaleDateString('en-US')}</div>
+</div>
+`;
+});
+prevMatchesEl.innerHTML = html;
+})
+
+.catch(()=>{ alert("فشل تحميل البيانات."); });
+</script>
+</body>
+</html>

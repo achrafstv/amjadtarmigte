@@ -1,0 +1,19 @@
+{
+  "nextMatch": {
+    "home": "CSAT",
+    "homeLogo": "logo.png",
+    "away": "RCA",
+    "awayLogo": "logo1.png",
+    "date": "2026-01-20T16:00"
+  },
+  "lastMatches": [
+    {"home":"Amjad Tarmigte",
+    "homeLogo": "logo.png",
+    "away":"Raja Arfoud",
+    "awayLogo": "logo1.png",
+    "score":"3 - 4",
+    "date":"2026-01-13"}
+    
+  ]
+}
+
